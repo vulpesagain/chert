@@ -1,0 +1,47 @@
+name: yoyoyo-fm
+
+services:
+  radio:
+    build: .
+    container_name: yoyoyo-fm-radio
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8088}:8088"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      piper:
+        condition: service_healthy
+
+  piper:
+    build: ./piper
+    container_name: yoyoyo-fm-piper
+    restart: unless-stopped
+    expose:
+      - "5000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/info', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  navidrome:
+    image: navidrome/navidrome:latest
+    container_name: yoyoyo-fm-navidrome
+    profiles: ["with-navidrome"]
+    restart: unless-stopped
+    user: "${NAVIDROME_UID:-1000}:${NAVIDROME_GID:-1000}"
+    ports:
+      - "127.0.0.1:4533:4533"
+    environment:
+      ND_LOGLEVEL: info
+      ND_SCANSCHEDULE: 1h
+      ND_MUSICFOLDER: /music
+      ND_DATAFOLDER: /data
+    volumes:
+      - ./navidrome-data:/data
+      - "${MUSIC_PATH:-./music}:/music:ro"

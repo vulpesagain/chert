@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Личная интернет-радиостанция с AI-диджеем.">
+  <title>YOYOYO FM — Radio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="YOYOYO FM radio home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-name">YOYOYO<span class="brand-dot"> FM.</span></span>
+      </a>
+      <div class="station-long">PERSONAL AI RADIO</div>
+      <div class="header-right">
+        <span class="live-indicator"><b></b><span id="topStatus">STANDBY</span></span>
+        <span class="header-clock" id="clock">--:--:--</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <div class="side-label left-label">
+          <span>PERSONAL RADIO</span>
+          <span class="vertical-word">ONE FREQUENCY · ALL FEELINGS</span>
+          <span>EST. 2026</span>
+        </div>
+
+        <section class="main-stage" aria-label="Радиоплеер">
+          <div class="eyebrow-row">
+            <span class="eyebrow"><span class="eyebrow-square"></span> THE SOUND OF YOUR LIBRARY</span>
+            <span class="issue">VOL. 001 / NO. 001</span>
+          </div>
+
+          <div class="now-playing-label"><span class="tiny-live"></span> NOW TRANSMITTING <span id="transmissionKind">MUSIC</span></div>
+
+          <div class="track-layout">
+            <div class="cover-frame">
+              <div class="cover-glint"></div>
+              <img id="coverArt" alt="Обложка альбома" hidden>
+              <div class="cover-placeholder" id="coverPlaceholder">
+                <div class="cover-circle"><span>Y.</span></div>
+                <span class="cover-small">YOUR SOUND<br>YOUR STATION</span>
+                <span class="cover-index">001</span>
+              </div>
+              <div class="cover-caption"><span>ON THE TURNTABLE</span><span id="coverGenre">—</span></div>
+            </div>
+
+            <div class="track-info">
+              <div class="track-meta"><span id="trackAlbum">A PRIVATE FREQUENCY</span><span id="trackYear"></span></div>
+              <h1 id="trackTitle">Ищем сигнал<span class="title-cursor">_</span></h1>
+              <div class="artist-line" id="trackArtist">Подключаем музыкальную библиотеку</div>
+              <div class="track-tags" id="trackTags"><span>LOCAL RADIO</span><span>AI SELECTED</span></div>
+              <p class="dj-line" id="djLine">«Здесь будет звучать твоя музыка. Настройся.»</p>
+              <div class="selection-reason" id="selectionReason">WAITING FOR FIRST TRANSMISSION</div>
+            </div>
+          </div>
+
+          <div class="wave-section">
+            <div class="wave-topline"><span>LIVE SIGNAL / <b id="waveMode">IDLE</b></span><span id="timeReadout">00:00 / 00:00</span></div>
+            <div class="waveform" id="waveform" aria-hidden="true"></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div><div class="progress-head" id="progressHead"></div></div>
+            <div class="wave-bottomline"><span>00:00</span><span>SHARED STATION · NO SHUFFLE BUTTON</span><span id="durationReadout">00:00</span></div>
+          </div>
+
+          <div class="transport">
+            <button class="tune-button" id="tuneButton" type="button"><span class="play-icon">▶</span><span id="tuneLabel">TUNE IN</span></button>
+            <div class="transport-secondary">
+              <button class="icon-button" id="skipButton" type="button" title="Пропустить текущую композицию"><span>Ⅱ›</span><span>SKIP</span></button>
+              <button class="icon-button" id="djButton" type="button" title="Попросить диджея сказать что-нибудь"><span class="mic-icon">◖</span><span>DJ SPEAK</span></button>
+              <button class="icon-button" id="requestToggle" type="button" title="Оставить музыкальный запрос"><span>＋</span><span>REQUEST</span></button>
+            </div>
+            <div class="volume-control"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость"><span id="volumeValue">80</span></div>
+          </div>
+          <div class="request-panel" id="requestPanel" hidden>
+            <form id="requestForm">
+              <label for="requestInput">ЧТО ХОЧЕШЬ УСЛЫШАТЬ?</label>
+              <div class="request-row"><input id="requestInput" maxlength="220" placeholder="Например: грустная музыка для ночной поездки, мягкие синты и медленный ритм…" autocomplete="off"><button type="submit">SEND ↗</button></div>
+              <p id="requestMessage">Опиши, что хочешь услышать. ИИ поймёт жанр, исполнителей и метаданные твоей библиотеки — без анализа аудиофайлов.</p><small id="aiIndexStatus">AI metadata search · no audio indexing</small>
+            </form>
+          </div>
+          <div class="stage-footer"><span>INDEPENDENT SOUND SYSTEM</span><span>BUILT AROUND YOUR MUSIC</span><span id="trackCounter">SPINS: 000</span></div>
+        </section>
+
+        <aside class="right-rail">
+          <div class="rail-block air-block">
+            <div class="rail-heading"><span>01 / ON AIR</span><span class="rail-live"><i></i> LIVE</span></div>
+            <div class="air-status" id="airStatus">STANDBY</div>
+            <p id="airSubstatus">Ожидаем подключение</p>
+            <div class="listeners-line"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><span>YOUR PRIVATE FREQUENCY</span></div>
+          </div>
+
+          <div class="rail-block next-block">
+            <div class="rail-heading"><span>02 / UP NEXT</span><span>→</span></div>
+            <div class="next-cover" id="nextCover"><span>Y.</span></div>
+            <div class="next-label">COMING THROUGH THE SPEAKERS</div>
+            <div class="next-title" id="nextTitle">Подбираем следующий трек</div>
+            <div class="next-artist" id="nextArtist">AI DJ is listening…</div>
+          </div>
+
+          <div class="rail-block weather-block">
+            <div class="rail-heading"><span>03 / OUTSIDE</span><span>WEATHER</span></div>
+            <div class="weather-main"><span class="weather-temp" id="weatherTemp">--°</span><span class="weather-symbol" id="weatherSymbol">◌</span></div>
+            <div class="weather-desc" id="weatherDesc">Подключаем прогноз</div>
+            <div class="weather-place" id="weatherPlace">OPEN-METEO / LOCATION</div>
+          </div>
+
+          <div class="rail-block history-block">
+            <div class="rail-heading"><span>04 / RECENT SPINS</span><span>LOG</span></div>
+            <ol class="history-list" id="historyList"><li><span>—</span><span>Пока тишина</span></li></ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="ticker" aria-label="Слоган станции"><div class="ticker-track"><span>ONE RADIO</span><b>✳</b><span>YOUR RECORDS</span><b>✳</b><span>AI ON THE DECKS</span><b>✳</b><span>NO ALGORITHM OUTSIDE YOUR HOME</span><b>✳</b><span>ONE RADIO</span><b>✳</b><span>YOUR RECORDS</span><b>✳</b><span>AI ON THE DECKS</span><b>✳</b></div></section>
+    </main>
+
+    <footer class="footer"><span>YOYOYO FM · PRIVATE BROADCAST</span><span>MADE OF CODE, RECORDS & A LITTLE MACHINE MAGIC</span><span id="footerStatus">LOCAL / SELF-HOSTED</span></footer>
+  </div>
+
+  <audio id="musicAudio" preload="auto" playsinline></audio>
+  <audio id="musicAudioB" preload="auto" playsinline></audio>
+  <audio id="voiceAudio" preload="auto" playsinline></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
